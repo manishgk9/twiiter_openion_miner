@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Manish Yadav's Portfolio</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Inter (clean, modern, and highly readable) -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* Base font application for the entire body */
+      body {
+        font-family: "Inter", sans-serif;
+        background-color: #ffffff; /* Pure white background */
+        color: #202124; /* Google's typical dark gray for primary text */
+      }
+      /* Heading font application */
+      h1,
+      h2,
+      h3,
+      h4,
+      h5,
+      h6 {
+        font-family: "Inter", sans-serif;
+      }
+
+      /* Custom scrollbar for a subtle appearance */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #f1f3f4; /* Very light gray track */
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #dadce0; /* Muted gray thumb */
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #bdc1c6; /* Slightly darker on hover */
+      }
+
+      /* Keyframe for subtle fade-in-up animation */
+      @keyframes fade-in-up {
+        from {
+          opacity: 0;
+          transform: translateY(15px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .animate-fade-in-up {
+        animation: fade-in-up 0.7s ease-out forwards;
+      }
+      .delay-100 {
+        animation-delay: 0.1s;
+      }
+      .delay-200 {
+        animation-delay: 0.2s;
+      }
+      .delay-300 {
+        animation-delay: 0.3s;
+      }
+
+      /* Hide main content when project detail is shown */
+      .hide-main-content > section:not(#project-detail-page) {
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="antialiased">
+    <!-- Header Section: Clean, minimal navigation -->
+    <header
+      class="bg-white py-3 px-5 md:px-8 sticky top-0 z-50 border-b border-gray-100"
+    >
+      <nav class="container mx-auto flex justify-between items-center">
+        <!-- Portfolio Logo/Name -->
+        <a
+          href="#"
+          class="text-xl font-bold text-blue-600 hover:text-blue-800 transition duration-300"
+          >Manish Yadav</a
+        >
+        <!-- Desktop Navigation Links -->
+        <ul class="hidden md:flex space-x-6">
+          <li>
+            <a
+              href="#home"
+              class="text-gray-600 hover:text-blue-600 font-medium text-sm transition duration-300"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about"
+              class="text-gray-600 hover:text-blue-600 font-medium text-sm transition duration-300"
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#skills"
+              class="text-gray-600 hover:text-blue-600 font-medium text-sm transition duration-300"
+              >Skills</a
+            >
+          </li>
+          <li>
+            <a
+              href="#certifications"
+              class="text-gray-600 hover:text-blue-600 font-medium text-sm transition duration-300"
+              >Certifications</a
+            >
+          </li>
+          <li>
+            <a
+              href="#projects"
+              class="text-gray-600 hover:text-blue-600 font-medium text-sm transition duration-300"
+              >Projects</a
+            >
+          </li>
+          <li>
+            <a
+              href="#contact"
+              class="text-gray-600 hover:text-blue-600 font-medium text-sm transition duration-300"
+              >Contact</a
+            >
+          </li>
+        </ul>
+        <!-- Mobile Menu Button (Hamburger Icon) -->
+        <button
+          id="mobile-menu-button"
+          class="md:hidden text-gray-600 hover:text-blue-600 focus:outline-none"
+        >
+          <svg
+            class="w-6 h-6"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"
+            ></path>
+          </svg>
+        </button>
+      </nav>
+      <!-- Mobile Menu Dropdown -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-white mt-2 rounded-md shadow-sm border border-gray-100"
+      >
+        <ul class="flex flex-col space-y-2 p-3">
+          <li>
+            <a
+              href="#home"
+              class="block text-gray-700 hover:text-blue-600 font-medium text-sm transition duration-300 py-1.5 px-2 rounded-sm"
+              >Home</a
+            >
+          </li>
+          <li>
+            <a
+              href="#about"
+              class="block text-gray-700 hover:text-blue-600 font-medium text-sm transition duration-300 py-1.5 px-2 rounded-sm"
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              href="#skills"
+              class="block text-gray-700 hover:text-blue-600 font-medium text-sm transition duration-300 py-1.5 px-2 rounded-sm"
+              >Skills</a
+            >
+          </li>
+          <li>
+            <a
+              href="#certifications"
+              class="block text-gray-700 hover:text-blue-600 font-medium text-sm transition duration-300 py-1.5 px-2 rounded-sm"
+              >Certifications</a
+            >
+          </li>
+          <li>
+            <a
+              href="#projects"
+              class="block text-gray-700 hover:text-blue-600 font-medium text-sm transition duration-300 py-1.5 px-2 rounded-sm"
+              >Projects</a
+            >
+          </li>
+          <li>
+            <a
+              href="#contact"
+              class="block text-gray-700 hover:text-blue-600 font-medium text-sm transition duration-300 py-1.5 px-2 rounded-sm"
+              >Contact</a
+            >
+          </li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="main-content-wrapper">
+      <!-- Hero Section: Clean, focused introduction with white background -->
+      <section
+        id="home"
+        class="relative bg-white text-gray-800 py-20 md:py-32 flex items-center justify-center min-h-[80vh] overflow-hidden"
+      >
+        <div class="container mx-auto text-center px-4 z-10">
+          <!-- Profile Picture -->
+          <img
+            src="C:\Users\HP\Downloads\image-removebg-preview.png"
+            alt="Manish Yadav"
+            class="rounded-full w-32 h-32 mx-auto mb-5 border-2 border-gray-200 shadow-sm object-cover animate-fade-in-up"
+          />
+          <!-- Main Heading -->
+          <h1
+            class="text-4xl md:text-5xl font-extrabold leading-tight mb-2 animate-fade-in-up delay-100"
+          >
+            Hi, I'm <span class="text-blue-600">Manish Yadav</span>
+          </h1>
+          <!-- Sub-heading -->
+          <p
+            class="text-lg md:text-xl font-light mb-8 animate-fade-in-up delay-200"
+          >
+            A passionate Backend Developer & Machine Learning Enthusiast
+          </p>
+          <!-- Call to Action Buttons -->
+          <div
+            class="flex justify-center space-x-4 animate-fade-in-up delay-300"
+          >
+            <a
+              href="#projects"
+              class="inline-block bg-blue-600 text-white hover:bg-blue-700 font-semibold py-2.5 px-6 rounded-md shadow-sm transition duration-300 transform hover:scale-105 text-sm"
+              >View My Work</a
+            >
+            <a
+              href="link-to-your-resume.pdf"
+              download
+              class="inline-block bg-gray-200 text-gray-800 hover:bg-gray-300 font-semibold py-2.5 px-6 rounded-md shadow-sm transition duration-300 transform hover:scale-105 text-sm"
+              >Download Resume</a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- About Section: Clean layout with clear content separation - no background -->
+      <section id="about" class="py-12 md:py-24 mx-auto max-w-6xl my-5 px-4">
+        <div class="container mx-auto text-center">
+          <!-- Section Heading -->
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-800 mb-10 relative inline-block"
+          >
+            About Me
+            <!-- Removed the blue underline span -->
+          </h2>
+          <div class="flex flex-col md:flex-row items-center md:space-x-10">
+            <!-- Image Column - Changed placeholder image background to gray -->
+            <div class="md:w-1/3 mb-8 md:mb-0">
+              <img
+                src="C:\Users\HP\Downloads\image-removebg-preview.png"
+                alt="Manish Yadav"
+                class="rounded-lg shadow-sm w-full h-auto object-cover"
+              />
+            </div>
+            <!-- Text Content Column -->
+            <div class="md:w-2/3 text-left">
+              <p class="text-base text-gray-700 leading-relaxed mb-4">
+                Hello! I'm Manish Yadav, a dedicated backend developer with a
+                knack for creating beautiful and functional digital experiences.
+                I graduated from Rama University in July 2024 with a Bachelor of
+                Computer Science and Engineering.
+              </p>
+              <p class="text-base text-gray-700 leading-relaxed mb-4">
+                My experience includes developing a Plant Disease Detection
+                System using Django and CNN, and automating internship
+                applications with React, Django, and Selenium. I've also
+                engineered solutions for web scraping and built real-time
+                applications like a stock tracker.
+              </p>
+              <p class="text-base text-gray-700 leading-relaxed">
+                I specialize in front-end development, bringing designs to life
+                with clean, efficient code using modern technologies like HTML,
+                CSS (Bootstrap 5, Tailwind CSS), and JavaScript (React.js). I
+                also have robust backend experience with Python (Django) and
+                databases like MySQL. I'm passionate about building data-driven
+                applications and exploring new technologies.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills Section: Clean grid of skill cards -->
+      <section
+        id="skills"
+        class="py-12 md:py-24 bg-gray-50 mx-auto max-w-6xl my-5 px-4"
+      >
+        <div class="container mx-auto text-center">
+          <!-- Section Heading -->
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-800 mb-10 relative inline-block"
+          >
+            My Skills
+            <!-- Removed the blue underline span -->
+          </h2>
+          <!-- Responsive Grid for Skill Cards -->
+          <div
+            class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6"
+          >
+            <!-- Programming Languages -->
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+                alt="Python Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Python</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
+                alt="Java Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Java</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg"
+                alt="Dart Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Dart</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg"
+                alt="C Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">C</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+                alt="JavaScript Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">JavaScript</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+                alt="HTML Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">HTML</h3>
+            </div>
+
+            <!-- Development Frameworks -->
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+                alt="React.js Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">React.js</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/django/django-plain.svg"
+                alt="Django Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Django</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg"
+                alt="Bootstrap 5 Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Bootstrap 5</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg"
+                alt="Flutter Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Flutter</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg"
+                alt="Machine Learning Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">
+                Machine Learning
+              </h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg"
+                alt="Redux Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Redux</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg"
+                alt="GetX Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">GetX</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg"
+                alt="Bloc Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Bloc</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg"
+                alt="FastAPI Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">FastAPI</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://placehold.co/40x40/E0E0E0/202124?text=Ce"
+                alt="Celery Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Celery</h3>
+            </div>
+
+            <!-- Others -->
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
+                alt="Docker Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Docker</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg"
+                alt="Redis Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Redis</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+                alt="Git Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">Git</h3>
+            </div>
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg"
+                alt="VSCode Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">VSCode</h3>
+            </div>
+            <!-- Databases -->
+            <div
+              class="bg-transparent p-0 rounded-none shadow-none hover:shadow-none transition duration-300 transform hover:translate-y-0 cursor-default border-none flex flex-col items-center justify-center"
+            >
+              <img
+                src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
+                alt="MySQL Icon"
+                class="w-10 h-10 mb-2"
+              />
+              <h3 class="text-sm font-semibold text-gray-800">MySQL</h3>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Certifications Section -->
+      <section
+        id="certifications"
+        class="py-12 md:py-24 bg-white mx-auto max-w-6xl my-5 px-4"
+      >
+        <div class="container mx-auto text-center">
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-800 mb-10 relative inline-block"
+          >
+            My Certifications
+            <!-- Removed the blue underline span -->
+          </h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Certification Card 1 -->
+            <div
+              class="bg-gray-50 rounded-md shadow-sm overflow-hidden border border-gray-100 p-5 text-left"
+            >
+              <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                Data Analytics and Machine Learning
+              </h3>
+              <p class="text-sm text-gray-600 mb-3">
+                Completed a comprehensive program covering statistical analysis,
+                predictive modeling, and various ML algorithms.
+              </p>
+              <p class="text-xs text-gray-500">
+                Issued by: [Issuing Organization/Platform]
+              </p>
+              <a
+                href="#"
+                target="_blank"
+                class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition duration-300 text-sm mt-3"
+              >
+                View Credential
+                <svg
+                  class="ml-1.5 w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+            <!-- Certification Card 2 -->
+            <div
+              class="bg-gray-50 rounded-md shadow-sm overflow-hidden border border-gray-100 p-5 text-left"
+            >
+              <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                Problem Solving in C
+              </h3>
+              <p class="text-sm text-gray-600 mb-3">
+                Achieved certification from IIT Kharagpur through NPTEL,
+                demonstrating strong foundational programming and algorithmic
+                skills.
+              </p>
+              <p class="text-xs text-gray-500">
+                Issued by: IIT Kharagpur (NPTEL)
+              </p>
+              <a
+                href="#"
+                target="_blank"
+                class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition duration-300 text-sm mt-3"
+              >
+                View Credential
+                <svg
+                  class="ml-1.5 w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+            <!-- Certification Card 3 -->
+            <div
+              class="bg-gray-50 rounded-md shadow-sm overflow-hidden border border-gray-100 p-5 text-left"
+            >
+              <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                Programming in Java
+              </h3>
+              <p class="text-sm text-gray-600 mb-3">
+                Certified by IIT Kharagpur, showcasing proficiency in
+                object-oriented programming concepts and Java application
+                development.
+              </p>
+              <p class="text-xs text-gray-500">
+                Issued by: IIT Kharagpur (NPTEL)
+              </p>
+              <a
+                href="#"
+                target="_blank"
+                class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition duration-300 text-sm mt-3"
+              >
+                View Credential
+                <svg
+                  class="ml-1.5 w-4 h-4"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                  ></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section: Compact showcase of work -->
+      <section
+        id="projects"
+        class="py-12 md:py-24 bg-gray-50 mx-auto max-w-6xl my-5 px-4"
+      >
+        <div class="container mx-auto text-center">
+          <!-- Section Heading -->
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-800 mb-10 relative inline-block"
+          >
+            My Projects
+            <!-- Removed the blue underline span -->
+          </h2>
+          <!-- Responsive Grid for Project Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Project Card 1: Plant Disease Detection System -->
+            <div
+              class="bg-white rounded-md shadow-sm overflow-hidden hover:shadow-md transition duration-300 border border-gray-100 project-card"
+              data-project-id="plant-disease-detection"
+            >
+              <div class="p-5">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                  Plant Disease Detection System
+                </h3>
+                <p class="text-sm text-gray-600 mb-3 leading-relaxed">
+                  Developed models with 90% accuracy for identifying plant
+                  diseases using Django and CNN.
+                </p>
+                <button
+                  class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition duration-300 text-sm view-project-btn"
+                  data-project-id="plant-disease-detection"
+                >
+                  Learn More
+                  <svg
+                    class="ml-1.5 w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <!-- Project Card 2: Internshala Automation -->
+            <div
+              class="bg-white rounded-md shadow-sm overflow-hidden hover:shadow-md transition duration-300 border border-gray-100 project-card"
+              data-project-id="internshala-automation"
+            >
+              <div class="p-5">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                  Internshala Automation
+                </h3>
+                <p class="text-sm text-gray-600 mb-3 leading-relaxed">
+                  Automated internship applications using React, Django, and
+                  Selenium to streamline the process.
+                </p>
+                <button
+                  class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition duration-300 text-sm view-project-btn"
+                  data-project-id="internshala-automation"
+                >
+                  Learn More
+                  <svg
+                    class="ml-1.5 w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <!-- Project Card 3: Scrape and Display -->
+            <div
+              class="bg-white rounded-md shadow-sm overflow-hidden hover:shadow-md transition duration-300 border border-gray-100 project-card"
+              data-project-id="scrape-and-display"
+            >
+              <div class="p-5">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                  Scrape and Display
+                </h3>
+                <p class="text-sm text-gray-600 mb-3 leading-relaxed">
+                  Engineered a solution using Django, Requests, and
+                  BeautifulSoup to scrape and display e-commerce data.
+                </p>
+                <button
+                  class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition duration-300 text-sm view-project-btn"
+                  data-project-id="scrape-and-display"
+                >
+                  Learn More
+                  <svg
+                    class="ml-1.5 w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <!-- Project Card 4: Realtime Stock Tracker -->
+            <div
+              class="bg-white rounded-md shadow-sm overflow-hidden hover:shadow-md transition duration-300 border border-gray-100 project-card"
+              data-project-id="realtime-stock-tracker"
+            >
+              <div class="p-5">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                  Realtime Stock Tracker
+                </h3>
+                <p class="text-sm text-gray-600 mb-3 leading-relaxed">
+                  Developed a dynamic stock tracker with live updates using
+                  Django, Channels, and YFinance.
+                </p>
+                <button
+                  class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition duration-300 text-sm view-project-btn"
+                  data-project-id="realtime-stock-tracker"
+                >
+                  Learn More
+                  <svg
+                    class="ml-1.5 w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <!-- Project Card 5: Social Hive Networking Site -->
+            <div
+              class="bg-white rounded-md shadow-sm overflow-hidden hover:shadow-md transition duration-300 border border-gray-100 project-card"
+              data-project-id="social-hive-networking"
+            >
+              <div class="p-5">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">
+                  Social Hive Networking Site
+                </h3>
+                <p class="text-sm text-gray-600 mb-3 leading-relaxed">
+                  Built a social networking platform using Django, featuring
+                  user profiles, posts, and follower functionality.
+                </p>
+                <button
+                  class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition duration-300 text-sm view-project-btn"
+                  data-project-id="social-hive-networking"
+                >
+                  Learn More
+                  <svg
+                    class="ml-1.5 w-4 h-4"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M17.25 8.25L21 12m0 0l-3.75 3.75M21 12H3"
+                    ></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contact Section: Clean form -->
+      <section
+        id="contact"
+        class="py-12 md:py-24 bg-white mx-auto max-w-6xl my-5 px-4"
+      >
+        <div class="container mx-auto text-center">
+          <!-- Section Heading -->
+          <h2
+            class="text-3xl md:text-4xl font-bold text-gray-800 mb-10 relative inline-block"
+          >
+            Get In Touch
+            <!-- Removed the blue underline span -->
+          </h2>
+          <p class="text-base text-gray-700 mb-8 max-w-2xl mx-auto">
+            Have a project in mind or just want to say hello? Feel free to reach
+            out! I'm always open to new opportunities and collaborations.
+          </p>
+          <div
+            class="max-w-md mx-auto bg-gray-50 p-7 rounded-lg shadow-sm border border-gray-100"
+          >
+            <form action="#" method="POST" class="space-y-5">
+              <div>
+                <label
+                  for="name"
+                  class="block text-left text-sm font-medium text-gray-700 mb-1.5"
+                  >Name</label
+                >
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm placeholder-gray-400"
+                  placeholder="Your Name"
+                  required
+                />
+              </div>
+              <div>
+                <label
+                  for="email"
+                  class="block text-left text-sm font-medium text-gray-700 mb-1.5"
+                  >Email</label
+                >
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm placeholder-gray-400"
+                  placeholder="your.email@example.com"
+                  required
+                />
+              </div>
+              <div>
+                <label
+                  for="message"
+                  class="block text-left text-sm font-medium text-gray-700 mb-1.5"
+                  >Message</label
+                >
+                <textarea
+                  id="message"
+                  name="message"
+                  rows="4"
+                  class="block w-full px-4 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 text-sm placeholder-gray-400"
+                  placeholder="Your message..."
+                  required
+                ></textarea>
+              </div>
+              <div>
+                <button
+                  type="submit"
+                  class="w-full bg-blue-600 text-white py-2.5 px-6 rounded-md font-semibold text-sm hover:bg-blue-700 transition duration-300 shadow-sm transform hover:scale-105"
+                >
+                  Send Message
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- Project Detail Page Section (initially hidden) -->
+      <section
+        id="project-detail-page"
+        class="hidden py-15 md:py-32 bg-white mx-auto max-w-6xl my-5 px-4"
+      >
+        <div class="container mx-auto text-center">
+          <button
+            id="back-to-projects-btn"
+            class="inline-flex items-center text-blue-600 hover:text-blue-800 font-medium transition duration-300 text-base mb-6"
+          >
+            <svg
+              class="mr-2 w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M10 19l-7-7m0 0l7-7m-7 7h18"
+              ></path>
+            </svg>
+            Back to Projects
+          </button>
+          <h2
+            id="project-detail-title"
+            class="text-3xl md:text-4xl font-bold text-gray-800 mb-6"
+          ></h2>
+          <img
+            id="project-detail-image"
+            src=""
+            alt="Project Image"
+            class="w-full max-w-2xl mx-auto rounded-lg shadow-sm mb-6 object-cover"
+          />
+          <div class="text-left max-w-2xl mx-auto">
+            <p
+              id="project-detail-description"
+              class="text-base text-gray-700 leading-relaxed mb-4"
+            ></p>
+            <h3 class="text-xl font-semibold text-gray-800 mb-3">
+              Key Features & Technologies:
+            </h3>
+            <ul
+              id="project-detail-features"
+              class="list-disc list-inside text-base text-gray-700 mb-6 space-y-1"
+            >
+              <!-- Features will be populated by JS -->
+            </ul>
+            <div class="flex justify-center space-x-4">
+              <a
+                id="project-detail-live-demo"
+                href="#"
+                target="_blank"
+                class="inline-block bg-blue-600 text-white py-2.5 px-7 rounded-md font-semibold hover:bg-blue-700 transition duration-300 shadow-sm transform hover:scale-105 text-sm"
+                >Live Demo</a
+              >
+              <a
+                id="project-detail-github-repo"
+                href="#"
+                target="_blank"
+                class="inline-block bg-gray-200 text-gray-800 py-2.5 px-7 rounded-md font-semibold hover:bg-gray-300 transition duration-300 shadow-sm transform hover:scale-105 text-sm"
+                >GitHub Repo</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Section: Simple and informative -->
+    <footer
+      class="bg-gray-100 text-gray-700 py-6 px-5 md:px-8 mt-7 border-t border-gray-100"
+    >
+      <div class="container mx-auto text-center">
+        <p class="text-xs mb-3">
+          &copy; 2025 Manish Yadav. All rights reserved.
+        </p>
+        <!-- Social Media Icons (using SVG for scalability and consistency) -->
+        <div class="flex justify-center space-x-5">
+          <a
+            href="https://www.linkedin.com/in/manish-yadav-717278222/"
+            target="_blank"
+            class="text-gray-600 hover:text-blue-600 transition duration-300 transform hover:scale-110"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33V22C17.34 21.128 22 16.991 22 12z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://twitter.com/manishgk9"
+            target="_blank"
+            class="text-gray-600 hover:text-blue-600 transition duration-300 transform hover:scale-110"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M12.315 2.417a.75.75 0 01.07.867 11.967 11.967 0 00-1.93 2.942 11.967 11.967 0 00-1.93 2.942.75.75 0 01-.07.867A12.001 12.001 0 002.5 12c0 2.784.814 5.412 2.268 7.643a.75.75 0 01-.07.867 11.967 11.967 0 001.93-2.942 11.967 11.967 0 001.93-2.942.75.75 0 01.07-.867A12.001 12.001 0 0021.5 12c0-2.784-.814-5.412-2.268-7.643a.75.75 0 01-.07-.867A12.001 12.001 0 0012.315 2.417zM12 12.75a.75.75 0 100-1.5.75.75 0 000 1.5z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </a>
+          <a
+            href="https://github.com/manishgk9"
+            target="_blank"
+            class="text-gray-600 hover:text-blue-600 transition duration-300 transform hover:scale-110"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="currentColor"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path
+                fill-rule="evenodd"
+                d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.165-1.11-1.474-1.11-1.474-.909-.62.068-.608.068-.608 1.007.07 1.532 1.03 1.532 1.03.892 1.529 2.341 1.089 2.91.833.091-.647.35-1.088.636-1.338-2.22-.253-4.555-1.119-4.555-4.93 0-1.09.39-1.984 1.029-2.682-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.70.115 2.504.337 1.909-1.296 2.747-1.026 2.747-1.026.546 1.379.202 2.398.099 2.65.64.698 1.028 1.592 1.028 2.682 0 3.822-2.339 4.673-4.566 4.92.359.307.678.915.678 1.846 0 1.33-.012 2.41-.012 2.72 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.523 2 12 2z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth scrolling for navigation links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          document.querySelector(this.getAttribute("href")).scrollIntoView({
+            behavior: "smooth",
+          });
+          // Close mobile menu if open
+          const mobileMenu = document.getElementById("mobile-menu");
+          if (!mobileMenu.classList.contains("hidden")) {
+            mobileMenu.classList.add("hidden");
+          }
+        });
+      });
+
+      // Mobile menu toggle functionality
+      const mobileMenuButton = document.getElementById("mobile-menu-button");
+      const mobileMenu = document.getElementById("mobile-menu");
+
+      mobileMenuButton.addEventListener("click", () => {
+        mobileMenu.classList.toggle("hidden");
+      });
+
+      // Close mobile menu when clicking outside of it
+      document.addEventListener("click", (event) => {
+        const isClickInside =
+          mobileMenu.contains(event.target) ||
+          mobileMenuButton.contains(event.target);
+        if (!isClickInside && !mobileMenu.classList.contains("hidden")) {
+          mobileMenu.classList.add("hidden");
+        }
+      });
+
+      // --- Project Detail Page Logic ---
+
+      // Define project data
+      const projectsData = {
+        "plant-disease-detection": {
+          title: "Plant Disease Detection System",
+          image:
+            "https://placehold.co/800x500/E0E0E0/202124?text=Plant+Disease+Detection",
+          description:
+            "Developed Plant Disease Detection System models with 90% accuracy for identifying plant diseases. Utilized Kaggle datasets for training and testing. Implemented Django backend for seamless integration and functionality.",
+          features: [
+            "90% Accuracy in Disease Identification",
+            "Utilized CNN for model development",
+            "Kaggle datasets for training/testing",
+            "Django backend for integration",
+            "Seamless functionality",
+          ],
+          liveDemo: "#", // Placeholder
+          githubRepo: "#", // Placeholder
+        },
+        "internshala-automation": {
+          title: "Internshala Automation",
+          image:
+            "https://placehold.co/800x500/E0E0E0/202124?text=Internshala+Automation",
+          description:
+            "Developed an automated system using React, Django, and Selenium to streamline internship applications on Internshala. Designed and implemented a responsive user interface (UI) for seamless navigation and user interaction. Integrated Django backend to ensure robust functionality and data management capabilities. Implemented features to automatically fill out application forms, saving significant time for multiple applications.",
+          features: [
+            "Automated Internship Applications",
+            "React, Django, Selenium Integration",
+            "Responsive User Interface (UI)",
+            "Robust Backend with Django",
+            "Automatic Form Filling",
+          ],
+          liveDemo: "#", // Placeholder
+          githubRepo: "#", // Placeholder
+        },
+        "scrape-and-display": {
+          title: "Scrape and Display",
+          image:
+            "https://placehold.co/800x500/E0E0E0/202124?text=Scrape+and+Display",
+          description:
+            "Engineered an elegant solution using Django, Requests, and BeautifulSoup to scrape data from e-commerce pages. Presented dynamically fetched data in a concise and user-friendly format. Implemented efficient scraping techniques to gather and display up-to-date product information. Created a visually engaging showcase that highlights the power of web scraping combined with modern frontend technologies.",
+          features: [
+            "E-commerce Data Scraping",
+            "Django, Requests, BeautifulSoup",
+            "Dynamic Data Presentation",
+            "Efficient Scraping Techniques",
+            "Modern Frontend Technologies",
+          ],
+          liveDemo: "#", // Placeholder
+          githubRepo: "#", // Placeholder
+        },
+        "realtime-stock-tracker": {
+          title: "Realtime Stock Tracker",
+          image:
+            "https://placehold.co/800x500/E0E0E0/202124?text=Realtime+Stock+Tracker",
+          description:
+            "Developed a dynamic stock tracker using Django, delivering live updates on stock prices and trends. Integrated with financial APIs using YFinance and Requests to fetch real-time stock data, ensuring users receive accurate and timely information. Utilized Django Channels to provide real-time updates, demonstrating Django's capabilities in building data-driven applications.",
+          features: [
+            "Live Stock Price Updates",
+            "Django, Channels, YFinance",
+            "Real-time Data Integration",
+            "Financial API Integration",
+            "Data-Driven Application",
+          ],
+          liveDemo: "#", // Placeholder
+          githubRepo: "#", // Placeholder
+        },
+        "social-hive-networking": {
+          title: "Social Hive Networking Site",
+          image: "https://placehold.co/800x500/E0E0E0/202124?text=Social+Hive",
+          description:
+            "Built a social networking platform using Django, featuring custom user profiles, posts, comments, and follower/following functionality. Designed and implemented a dynamic user interface with HTML and JavaScript to enhance user interaction and experience. Developed a robust backend with Django to manage user data, posts, comments, and relationships efficiently. Currently hosted on Pythonanywhere.",
+          features: [
+            "Custom User Profiles",
+            "Posts, Comments, Follower Functionality",
+            "Dynamic HTML & JavaScript UI",
+            "Robust Django Backend",
+            "MySQL Database Integration",
+            "Currently hosted on Pythonanywhere",
+          ],
+          liveDemo: "#", // Placeholder
+          githubRepo: "#", // Placeholder
+        },
+      };
+
+      const mainContentWrapper = document.getElementById(
+        "main-content-wrapper"
+      );
+      const projectDetailPage = document.getElementById("project-detail-page");
+      const projectDetailTitle = document.getElementById(
+        "project-detail-title"
+      );
+      const projectDetailImage = document.getElementById(
+        "project-detail-image"
+      );
+      const projectDetailDescription = document.getElementById(
+        "project-detail-description"
+      );
+      const projectDetailFeatures = document.getElementById(
+        "project-detail-features"
+      );
+      const projectDetailLiveDemo = document.getElementById(
+        "project-detail-live-demo"
+      );
+      const projectDetailGithubRepo = document.getElementById(
+        "project-detail-github-repo"
+      );
+      const backToProjectsBtn = document.getElementById("back-to-projects-btn");
+
+      // Function to show project detail page
+      function showProjectDetail(projectId) {
+        const project = projectsData[projectId];
+        if (project) {
+          projectDetailTitle.textContent = project.title;
+          projectDetailImage.src = project.image;
+          projectDetailImage.alt = project.title + " Image";
+          projectDetailDescription.textContent = project.description;
+
+          // Clear previous features
+          projectDetailFeatures.innerHTML = "";
+          // Populate features
+          project.features.forEach((feature) => {
+            const li = document.createElement("li");
+            li.textContent = feature;
+            projectDetailFeatures.appendChild(li);
+          });
+
+          projectDetailLiveDemo.href = project.liveDemo;
+          projectDetailGithubRepo.href = project.githubRepo;
+
+          // Hide all main sections and show project detail page
+          mainContentWrapper.classList.add("hide-main-content");
+          projectDetailPage.classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top of the detail page
+        }
+      }
+
+      // Function to hide project detail page and show main sections
+      function hideProjectDetail() {
+        mainContentWrapper.classList.remove("hide-main-content");
+        projectDetailPage.classList.add("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top of the main page
+      }
+
+      // Add event listeners to "Learn More" buttons
+      document.querySelectorAll(".view-project-btn").forEach((button) => {
+        button.addEventListener("click", (e) => {
+          const projectId = e.target.dataset.projectId;
+          showProjectDetail(projectId);
+        });
+      });
+
+      // Add event listener to "Back to Projects" button
+      backToProjectsBtn.addEventListener("click", hideProjectDetail);
+    </script>
+  </body>
+</html>

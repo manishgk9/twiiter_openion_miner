@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hashtag Analytics with Tailwind CSS</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="bg-gray-100 font-sans antialiased">
+    <div class="max-w-4xl mx-auto py-8 px-4">
+      <h1 class="text-3xl font-bold text-center text-gray-800 mb-6">
+        Hashtag Explorer
+      </h1>
+
+      <div class="flex flex-wrap justify-center gap-3 mb-6">
+        <button
+          class="px-4 py-2 bg-blue-500 text-white rounded-tag btn-tag"
+          data-tag="AI"
+        >
+          #AI
+        </button>
+        <button
+          class="px-4 py-2 bg-blue-500 text-white rounded-tag btn-tag"
+          data-tag="javascript"
+        >
+          #JavaScript
+        </button>
+        <button
+          class="px-4 py-2 bg-blue-500 text-white rounded-tag btn-tag"
+          data-tag="webdev"
+        >
+          #WebDev
+        </button>
+        <button
+          class="px-4 py-2 bg-blue-500 text-white rounded-tag btn-tag"
+          data-tag="reactjs"
+        >
+          #ReactJS
+        </button>
+      </div>
+
+      <div
+        id="tweets"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 mb-6"
+      ></div>
+
+      <button
+        id="analyzeBtn"
+        class="bg-green-600 hover:bg-green-700 text-white rounded py-2 px-4 mx-auto block disabled:opacity-50"
+        disabled
+      >
+        Analyze
+      </button>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-6">
+        <div class="bg-white p-4 rounded shadow h-56 flex flex-col">
+          <canvas id="barChart" class="flex-grow"></canvas>
+        </div>
+        <div class="bg-white p-4 rounded shadow h-56 flex flex-col">
+          <canvas id="pieChart" class="flex-grow"></canvas>
+        </div>
+        <div
+          class="bg-white p-4 rounded shadow col-span-full h-60 mt-4 lg:mt-0"
+        >
+          <canvas id="lineChart" class="h-full w-full"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const tags = document.querySelectorAll(".btn-tag");
+      const tweetsEl = document.getElementById("tweets");
+      const analyzeBtn = document.getElementById("analyzeBtn");
+      const ctxBar = document.getElementById("barChart").getContext("2d");
+      const ctxPie = document.getElementById("pieChart").getContext("2d");
+      const ctxLine = document.getElementById("lineChart").getContext("2d");
+      let selectedTag, barChart, pieChart, lineChart;
+
+      tags.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedTag = btn.dataset.tag;
+          tweetsEl.innerHTML = "";
+          const demoTweets = Array.from({ length: 6 }, (_, i) => ({
+            user: `user_${selectedTag}${i + 1}`,
+            avatar: `https://i.pravatar.cc/100?img=${i + 1}`,
+            text: `Sample tweet about #${selectedTag}, demo #${i + 1}`,
+          }));
+          demoTweets.forEach((t) => {
+            const div = document.createElement("div");
+            div.className =
+              "bg-white p-3 rounded shadow flex items-start space-x-3";
+            div.innerHTML = `
+            <img src="${t.avatar}" alt="${t.user}" class="w-10 h-10 rounded-full" />
+            <div>
+              <strong class="block text-gray-800 text-sm">@${t.user}</strong>
+              <p class="text-gray-600 text-sm">${t.text}</p>
+            </div>`;
+            tweetsEl.appendChild(div);
+          });
+          analyzeBtn.disabled = false;
+        });
+      });
+
+      analyzeBtn.addEventListener("click", () => {
+        if (!selectedTag) return;
+        const labels = ["D1", "D2", "D3", "D4", "D5", "D6", "D7"];
+        const mentions = labels.map(() => Math.floor(Math.random() * 80 + 20));
+        const sentiment = labels.map(() =>
+          parseFloat((Math.random() * 2 - 1).toFixed(2))
+        );
+        const pos = sentiment.filter((v) => v > 0).length;
+        const neg = sentiment.filter((v) => v < 0).length;
+        const neu = sentiment.length - pos - neg;
+
+        barChart?.destroy();
+        barChart = new Chart(ctxBar, {
+          type: "bar",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: `Mentions of #${selectedTag}`,
+                data: mentions,
+                backgroundColor: "#3b82f6",
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { beginAtZero: true } },
+          },
+        });
+
+        pieChart?.destroy();
+        pieChart = new Chart(ctxPie, {
+          type: "pie",
+          data: {
+            labels: ["Positive", "Neutral", "Negative"],
+            datasets: [
+              {
+                data: [pos, neu, neg],
+                backgroundColor: ["#10B981", "#6B7280", "#EF4444"],
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { position: "bottom" } },
+          },
+        });
+
+        lineChart?.destroy();
+        lineChart = new Chart(ctxLine, {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              {
+                label: `Sentiment Trend`,
+                data: sentiment,
+                borderColor: "#9333EA",
+                backgroundColor: "rgba(147,51,234,0.2)",
+                pointBackgroundColor: "#E879F9",
+                tension: 0.4,
+                fill: true,
+              },
+            ],
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: { y: { suggestedMin: -1, suggestedMax: 1 } },
+          },
+        });
+      });
+    </script>
+  </body>
+</html>

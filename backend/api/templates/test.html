@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Test Charts</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 30px;
+        max-width: 900px;
+        margin: auto;
+        background-color: #f9f9f9;
+      }
+      h2 {
+        margin-top: 50px;
+      }
+      .chart-container {
+        width: 100%;
+        max-width: 600px;
+        margin: 40px auto;
+        height: 300px; /* 👈 fixed height */
+        position: relative;
+      }
+      canvas {
+        width: 100% !important;
+        height: 100% !important;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 style="text-align: center">Sentiment Dashboard</h1>
+
+    <div class="chart-container">
+      <h2>Line Chart</h2>
+      <canvas id="lineChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2>Pie Chart</h2>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+    <div class="chart-container">
+      <h2>Bar Chart</h2>
+      <canvas id="barChart"></canvas>
+    </div>
+
+    <script>
+      const lineLabels = [1, 2, 3, 4];
+      const lineData = [0.5, 0.7, 0.6, 0.9];
+      const pieLabels = ["Positive", "Negative"];
+      const pieData = [12, 8];
+      const barLabels = ["Positive", "Negative"];
+      const barData = [80, 60];
+
+      new Chart(document.getElementById("lineChart"), {
+        type: "line",
+        data: {
+          labels: lineLabels,
+          datasets: [
+            {
+              label: "Confidence Over Time",
+              data: lineData,
+              borderColor: "blue",
+              backgroundColor: "rgba(173, 216, 230, 0.5)",
+              fill: true,
+              tension: 0.4,
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+        },
+      });
+
+      new Chart(document.getElementById("pieChart"), {
+        type: "pie",
+        data: {
+          labels: pieLabels,
+          datasets: [
+            {
+              data: pieData,
+              backgroundColor: ["green", "red"],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+        },
+      });
+
+      new Chart(document.getElementById("barChart"), {
+        type: "bar",
+        data: {
+          labels: barLabels,
+          datasets: [
+            {
+              label: "Top Scores (%)",
+              data: barData,
+              backgroundColor: ["#4CAF50", "#F44336"],
+            },
+          ],
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              beginAtZero: true,
+            },
+          },
+        },
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Twitter Sentiment Intelligence</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📊</text></svg>"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+      integrity="sha512-..."
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+      :root {
+        /* Professional Palette */
+        --primary-blue: #347cff; /* A more vibrant, professional blue */
+        --secondary-green: #28a745; /* Standard success green */
+        --warning-orange: #ffc107; /* Standard warning orange */
+        --danger-red: #dc3545; /* Standard danger red */
+
+        --background-light: #f5f9fc; /* Very light, cool background */
+        --card-background: #ffffff;
+        --text-dark: #212529; /* Darker for primary text */
+        --text-medium: #495057; /* Medium grey for secondary text */
+        --text-light: #6c757d; /* Light grey for tertiary text */
+
+        --border-color: #e9ecef; /* Subtle border */
+        --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.05);
+        --shadow-medium: 0 8px 24px rgba(0, 0, 0, 0.08);
+        --shadow-navbar: 0 2px 8px rgba(0, 0, 0, 0.07); /* Lighter shadow for navbar */
+
+        --border-radius-sm: 8px;
+        --border-radius-md: 12px;
+        --border-radius-lg: 16px;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: var(--background-light);
+        color: var(--text-medium);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-height: 100vh;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      /* --- Navbar Styles --- */
+      .navbar {
+        width: 100%;
+        background-color: var(--card-background);
+        box-shadow: var(--shadow-navbar);
+        padding: 15px 0;
+        margin-bottom: 30px; /* Space between navbar and content */
+        border-bottom: 1px solid var(--border-color);
+        position: sticky; /* Makes navbar stick to top */
+        top: 0;
+        z-index: 999; /* Ensures it's above other content */
+      }
+
+      .navbar-content {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .navbar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-dark);
+        font-size: 1.8em;
+        font-weight: 700;
+        text-decoration: none;
+        transition: color 0.3s ease;
+      }
+
+      .navbar-brand:hover {
+        color: var(--primary-blue);
+      }
+
+      .navbar-brand i {
+        color: var(--primary-blue);
+      }
+
+      .navbar-nav {
+        display: flex;
+        gap: 25px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+
+      .nav-item .nav-link {
+        color: var(--text-medium);
+        text-decoration: none;
+        font-weight: 500;
+        font-size: 1.05em;
+        padding: 8px 0;
+        position: relative;
+        transition: color 0.3s ease;
+      }
+
+      .nav-item .nav-link:hover {
+        color: var(--primary-blue);
+      }
+
+      .nav-item .nav-link::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 0;
+        height: 3px;
+        background-color: var(--primary-blue);
+        transition: width 0.3s ease;
+        border-radius: 1.5px;
+      }
+
+      .nav-item .nav-link:hover::after,
+      .nav-item .nav-link.active-link::after {
+        /* Active link indicator */
+        width: 100%;
+      }
+
+      .nav-item .nav-link.active-link {
+        color: var(--primary-blue);
+        font-weight: 600;
+      }
+
+      /* Hamburger menu for mobile */
+      .menu-toggle {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        padding: 5px;
+      }
+
+      .menu-toggle span {
+        width: 25px;
+        height: 3px;
+        background-color: var(--text-dark);
+        border-radius: 2px;
+        transition: all 0.3s ease;
+      }
+      /* --- End Navbar Styles --- */
+
+      .container {
+        width: 95%;
+        max-width: 1100px; /* Slightly wider for more content space */
+        background-color: var(--card-background);
+        box-shadow: var(--shadow-medium);
+        border-radius: var(--border-radius-lg);
+        margin: 0 auto 35px auto; /* Adjust top margin after navbar */
+        padding: 50px; /* Increased padding */
+        box-sizing: border-box;
+        transition: all 0.3s ease-in-out;
+        border: 1px solid var(--border-color); /* Subtle border for definition */
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 50px;
+        padding-bottom: 30px;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      header h1 {
+        color: var(--text-dark);
+        font-size: 3.4em; /* Larger, more impactful heading */
+        margin-bottom: 12px;
+        font-weight: 700;
+        letter-spacing: -0.03em; /* Tighter letter spacing for modern look */
+      }
+
+      header p {
+        color: var(--text-light);
+        font-size: 1.25em;
+        max-width: 750px;
+        margin: 0 auto;
+        line-height: 1.5;
+      }
+
+      .nav-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 30px; /* More space between buttons */
+        margin-bottom: 60px;
+        flex-wrap: wrap;
+      }
+
+      /* Hide main nav buttons if navbar exists on home page */
+      #homePage .nav-buttons {
+        display: none;
+      }
+
+      .nav-button {
+        background-color: var(--primary-blue);
+        color: white;
+        padding: 20px 35px; /* Larger buttons */
+        border: none;
+        border-radius: var(--border-radius-md);
+        font-size: 1.25em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease, transform 0.2s ease;
+        text-decoration: none;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1;
+        min-width: 240px; /* Ensure buttons don't get too small */
+        max-width: 31%; /* Allow them to spread */
+        box-sizing: border-box;
+        box-shadow: 0 6px 15px rgba(52, 124, 255, 0.3); /* Deeper shadow */
+      }
+
+      .nav-button i {
+        font-size: 1.4em;
+      }
+
+      .nav-button:hover {
+        background-color: #2a6ae0; /* Slightly darker blue */
+        transform: translateY(-7px); /* More pronounced lift */
+        box-shadow: 0 10px 25px rgba(52, 124, 255, 0.45);
+      }
+
+      .section {
+        background-color: var(
+          --card-background
+        ); /* Sections now white, stand out less from container */
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius-md);
+        padding: 35px;
+        margin-bottom: 40px;
+        box-shadow: var(--shadow-light); /* Subtle shadow for sections */
+      }
+
+      .section h2 {
+        color: var(--text-dark);
+        font-size: 2.4em;
+        margin-top: 0;
+        margin-bottom: 30px;
+        text-align: center;
+        padding-bottom: 18px;
+        font-weight: 700;
+        position: relative; /* For the underline effect */
+      }
+
+      .section h2::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 80px; /* Short, impactful underline */
+        height: 4px;
+        background-color: var(--primary-blue);
+        border-radius: 2px;
+      }
+
+      .section h2 i {
+        margin-right: 15px;
+        color: var(--primary-blue);
+      }
+
+      .input-group {
+        margin-bottom: 40px;
+        text-align: center;
+      }
+
+      .input-group label {
+        display: block;
+        margin-bottom: 18px;
+        font-size: 1.3em;
+        color: var(--text-dark);
+        font-weight: 600;
+      }
+
+      .input-group input[type="text"] {
+        width: calc(100% - 80px); /* Adjust width */
+        padding: 18px 30px; /* Larger input fields */
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius-sm);
+        font-size: 1.15em;
+        max-width: 500px;
+        box-shadow: inset 0 1px 5px rgba(0, 0, 0, 0.05);
+        transition: all 0.3s ease;
+      }
+
+      .input-group input[type="text"]:focus {
+        border-color: var(--primary-blue);
+        box-shadow: 0 0 0 4px rgba(52, 124, 255, 0.2);
+        outline: none;
+        background-color: #fcfdff;
+      }
+
+      .input-group button {
+        background-color: var(--secondary-green);
+        color: white;
+        padding: 16px 35px; /* Larger buttons */
+        border: none;
+        border-radius: var(--border-radius-sm);
+        font-size: 1.2em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 25px;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        box-shadow: 0 4px 10px rgba(40, 167, 69, 0.3);
+      }
+
+      .input-group button i {
+        font-size: 1.2em;
+      }
+
+      .input-group button:hover {
+        background-color: #218838; /* Darker green */
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(40, 167, 69, 0.4);
+      }
+
+      .results-section h3 {
+        color: var(--primary-blue);
+        font-size: 1.8em;
+        margin-top: 40px;
+        margin-bottom: 25px;
+        border-bottom: 1px dashed var(--border-color);
+        padding-bottom: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .results-section h3 i {
+        color: var(--primary-blue);
+        font-size: 1.1em;
+      }
+
+      .results-grid {
+        display: grid;
+        grid-template-columns: repeat(
+          auto-fit,
+          minmax(320px, 1fr)
+        ); /* Slightly wider min-width */
+        gap: 30px; /* More space */
+        margin-bottom: 40px;
+      }
+
+      .result-box {
+        background-color: var(--card-background);
+        border: 1px solid var(--border-color);
+        border-radius: var(--border-radius-md);
+        padding: 25px;
+        box-shadow: var(--shadow-light);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .result-box:hover {
+        transform: translateY(-5px); /* More pronounced lift */
+        box-shadow: var(--shadow-medium);
+      }
+
+      .graph-placeholder {
+        background: linear-gradient(
+          135deg,
+          #e6f0ff 0%,
+          #dbe8fa 100%
+        ); /* Subtle gradient background */
+        border: 1px solid #c8dcf7;
+        border-radius: var(--border-radius-md);
+        height: 280px; /* Taller graphs */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: var(--text-light);
+        font-style: italic;
+        margin-bottom: 40px;
+        font-size: 1.1em;
+        text-align: center;
+        line-height: 1.5;
+        overflow: hidden;
+        position: relative;
+        box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05); /* Inner shadow */
+      }
+
+      .graph-placeholder::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.05) 0%,
+          transparent 70%
+        ); /* Light radial overlay */
+        border-radius: var(--border-radius-md);
+        z-index: 1;
+      }
+      .graph-placeholder p {
+        position: relative;
+        z-index: 2;
+        padding: 0 20px;
+        color: var(--text-medium); /* Text slightly darker for readability */
+      }
+
+      .key-data {
+        font-size: 1.1em;
+        line-height: 1.8; /* More comfortable line height */
+        margin-bottom: 15px;
+      }
+
+      .key-data strong {
+        color: var(--text-dark);
+        font-weight: 600;
+      }
+
+      .list-item {
+        margin-bottom: 12px;
+        padding-left: 30px; /* More padding for icon */
+        position: relative;
+        font-size: 1.1em;
+      }
+
+      .list-item::before {
+        content: "\f058"; /* Font Awesome check-circle */
+        font-family: "Font Awesome 6 Free";
+        font-weight: 900;
+        color: var(--secondary-green);
+        position: absolute;
+        left: 0;
+        top: 0;
+        font-size: 1.1em;
+      }
+
+      .footer-note {
+        text-align: center;
+        margin-top: 50px;
+        padding-top: 30px;
+        border-top: 1px solid var(--border-color);
+        color: var(--text-light);
+        font-size: 1em;
+        font-style: italic;
+      }
+
+      .back-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 30px;
+        color: var(--primary-blue);
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        font-size: 1.1em;
+      }
+
+      .back-link:hover {
+        color: #2a6ae0;
+        transform: translateX(-8px); /* More prominent slide */
+      }
+
+      .back-link i {
+        font-size: 1.2em;
+      }
+
+      /* Active page content display logic */
+      .page-content {
+        display: none;
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out; /* Slower, smoother transition */
+      }
+
+      .page-content.active {
+        display: block;
+        opacity: 1;
+      }
+
+      /* Loading Spinner */
+      .loading-spinner {
+        border: 4px solid rgba(255, 255, 255, 0.3);
+        border-top: 4px solid white;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        animation: spin 1s linear infinite;
+        display: none;
+        margin-left: 12px;
+      }
+
+      .input-group button.loading .loading-spinner {
+        display: inline-block;
+      }
+
+      .input-group button.loading span {
+        visibility: hidden;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Modal for Track Profile Report - Enhanced */
+      .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.6); /* Darker overlay */
+        backdrop-filter: blur(5px); /* Soft blur effect */
+        justify-content: center;
+        align-items: center;
+        animation: fadeIn 0.3s ease-out;
+      }
+      .modal-content {
+        background-color: var(--card-background);
+        margin: auto;
+        padding: 40px;
+        border-radius: var(--border-radius-lg);
+        width: 85%;
+        max-width: 650px;
+        box-shadow: var(--shadow-medium);
+        position: relative;
+        animation: fadeInScale 0.4s ease-out;
+        border: 1px solid var(--border-color);
+      }
+      .close-button {
+        color: var(--text-light);
+        font-size: 32px;
+        font-weight: bold;
+        position: absolute;
+        top: 20px;
+        right: 30px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+      .close-button:hover,
+      .close-button:focus {
+        color: var(--text-dark);
+        text-decoration: none;
+      }
+      .modal h3 {
+        color: var(--text-dark);
+        font-size: 2em;
+        margin-top: 0;
+        margin-bottom: 25px;
+        border-bottom: 1px solid var(--border-color);
+        padding-bottom: 15px;
+        font-weight: 600;
+      }
+      .modal p {
+        margin-bottom: 15px;
+        color: var(--text-medium);
+        font-size: 1.05em;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes fadeInScale {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      /* Responsive adjustments */
+      @media (max-width: 992px) {
+        .container {
+          padding: 40px;
+        }
+        header h1 {
+          font-size: 2.8em;
+        }
+        .nav-button {
+          min-width: 200px;
+          max-width: 48%; /* Two columns on medium screens */
+        }
+        .section h2 {
+          font-size: 2em;
+        }
+        .input-group input[type="text"] {
+          width: calc(100% - 60px);
+          max-width: 400px;
+        }
+        .graph-placeholder {
+          height: 220px;
+        }
+        .navbar-brand {
+          font-size: 1.6em;
+        }
+        .navbar-nav {
+          gap: 15px;
+        }
+        .nav-item .nav-link {
+          font-size: 1em;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .navbar-content {
+          flex-wrap: wrap; /* Allow wrapping */
+          justify-content: center;
+          text-align: center;
+        }
+        .navbar-brand {
+          margin-bottom: 15px;
+          width: 100%; /* Take full width */
+          justify-content: center;
+        }
+        .navbar-nav {
+          flex-direction: column;
+          gap: 10px;
+          width: 100%; /* Take full width */
+          align-items: center;
+          display: none; /* Hide by default for mobile */
+        }
+        .navbar-nav.active {
+          /* Show when active */
+          display: flex;
+        }
+        .nav-item .nav-link {
+          padding: 10px 0;
+          border-bottom: 1px solid var(--border-color);
+          width: 100%; /* Fill width in mobile menu */
+          text-align: center;
+        }
+        .nav-item:last-child .nav-link {
+          border-bottom: none; /* No border for last item */
+        }
+        .menu-toggle {
+          display: flex; /* Show hamburger menu */
+          position: absolute;
+          right: 25px;
+          top: 20px;
+        }
+        .menu-toggle.active span:nth-child(1) {
+          transform: translateY(8px) rotate(45deg);
+        }
+        .menu-toggle.active span:nth-child(2) {
+          opacity: 0;
+        }
+        .menu-toggle.active span:nth-child(3) {
+          transform: translateY(-8px) rotate(-45deg);
+        }
+
+        .container {
+          padding: 25px;
+          margin: 20px auto;
+          border-radius: var(--border-radius-md);
+        }
+        header h1 {
+          font-size: 2.2em;
+        }
+        header p {
+          font-size: 1.1em;
+        }
+        .nav-buttons {
+          flex-direction: column;
+          gap: 15px;
+        }
+        .nav-button {
+          min-width: unset;
+          width: 100%;
+          max-width: 100%;
+          padding: 16px 20px;
+          font-size: 1.05em;
+        }
+        .section h2 {
+          font-size: 1.8em;
+          padding-bottom: 12px;
+        }
+        .section h2::after {
+          width: 60px;
+          height: 3px;
+        }
+        .input-group label {
+          font-size: 1.1em;
+        }
+        .input-group input[type="text"] {
+          width: calc(100% - 40px);
+          padding: 14px 20px;
+          font-size: 1em;
+        }
+        .input-group button {
+          padding: 12px 22px;
+          font-size: 1em;
+        }
+        .results-grid {
+          grid-template-columns: 1fr;
+        }
+        .results-section h3 {
+          font-size: 1.4em;
+          margin-top: 30px;
+          margin-bottom: 18px;
+          padding-bottom: 10px;
+        }
+        .key-data,
+        .list-item {
+          font-size: 0.95em;
+        }
+        .modal-content {
+          width: 90%;
+          padding: 25px;
+        }
+        .close-button {
+          font-size: 24px;
+          top: 15px;
+          right: 18px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .container {
+          padding: 18px;
+        }
+        header h1 {
+          font-size: 1.8em;
+        }
+        .section h2 {
+          font-size: 1.5em;
+        }
+        .nav-button {
+          font-size: 0.9em;
+          padding: 14px 18px;
+        }
+        .input-group input[type="text"] {
+          padding: 10px 15px;
+          font-size: 0.9em;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="navbar-content">
+        <a href="#homePage" class="navbar-brand" data-page="homePage">
+          <i class="fas fa-chart-pie"></i> Twiter Opinion Miner
+        </a>
+        <div class="menu-toggle" id="mobile-menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+        <ul class="navbar-nav" id="main-nav">
+          <li class="nav-item">
+            <a href="#homePage" class="nav-link" data-page="homePage">Home</a>
+          </li>
+          <li class="nav-item">
+            <a href="#searchUser" class="nav-link" data-page="searchUser"
+              >Search User</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="#searchHashtag" class="nav-link" data-page="searchHashtag"
+              >Analyze Hashtag</a
+            >
+          </li>
+          <li class="nav-item">
+            <a href="#trackProfile" class="nav-link" data-page="trackProfile"
+              >Track Profile</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div id="homePage" class="page-content active">
+        <header>
+          <h1>
+            <i class="fas fa-chart-line"></i> Twitter Sentiment Intelligence
+          </h1>
+          <p>
+            Leverage cutting-edge AI to transform raw Twitter data into
+            actionable insights. Understand public sentiment, track trends, and
+            manage reputation with unparalleled precision.
+          </p>
+        </header>
+
+        <div class="section">
+          <h2><i class="fas fa-cogs"></i> Core Capabilities</h2>
+          <p>
+            Our platform offers a suite of powerful tools designed for modern
+            data analysis challenges:
+          </p>
+          <ul>
+            <li class="list-item">
+              <strong>Search User Profile:</strong> Dive deep into the sentiment
+              surrounding any Twitter user. Ideal for public figures, brand
+              ambassadors, or competitor analysis.
+            </li>
+            <li class="list-item">
+              <strong>Analyze Hashtag Trends:</strong> Uncover the emotional
+              landscape and key discussions within any hashtag. Perfect for
+              campaign performance, event monitoring, or social listening.
+            </li>
+            <li class="list-item">
+              <strong>Continuous Profile Tracking:</strong> Monitor sentiment
+              shifts and engagement patterns for profiles over extended periods.
+              Essential for dynamic reputation management and long-term
+              strategic planning.
+            </li>
+          </ul>
+          <p class="footer-note">
+            <i
+              >Empowering data-driven decisions in a rapidly evolving digital
+              world.</i
+            >
+          </p>
+        </div>
+      </div>
+
+      <div id="searchUser" class="page-content">
+        <a class="back-link" data-page="homePage"
+          ><i class="fas fa-arrow-left"></i> Back to Home</a
+        >
+        <div class="section">
+          <h2><i class="fas fa-user-chart"></i> User Sentiment Deep Dive</h2>
+          <div class="input-group">
+            <label for="usernameInput">Enter Twitter Username:</label>
+            <input
+              type="text"
+              id="usernameInput"
+              placeholder="@username_example"
+            />
+            <button onclick="simulateLoading(this)">
+              <i class="fas fa-search"></i> <span>Analyze User</span>
+              <div class="loading-spinner"></div>
+            </button>
+          </div>
+
+          <div class="results-section">
+            <h3>
+              <i class="fas fa-chart-line"></i> Comprehensive Sentiment Report
+            </h3>
+            <div class="results-grid">
+              <div class="result-box">
+                <p class="key-data">
+                  <strong><i class="fas fa-at"></i> Username:</strong>
+                  @TechInnovator
+                </p>
+                <p class="key-data">
+                  <strong><i class="fas fa-users"></i> Followers:</strong> 5.8M
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-user-friends"></i> Following:</strong
+                  >
+                  350
+                </p>
+                <p class="key-data">
+                  <strong><i class="fas fa-info-circle"></i> Bio:</strong>
+                  Leading breakthroughs in AI & sustainable tech. Passionate
+                  about innovation for good. 🌱🤖
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-map-marker-alt"></i> Location:</strong
+                  >
+                  San Francisco, CA
+                </p>
+                <p class="key-data">
+                  <strong><i class="fas fa-calendar-alt"></i> Joined:</strong>
+                  May 2012
+                </p>
+              </div>
+              <div class="result-box">
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-smile"></i> Overall Sentiment:</strong
+                  >
+                  <span style="color: var(--secondary-green); font-weight: bold"
+                    >+0.85 (Highly Positive)</span
+                  >
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-calendar-alt"></i> Analysis
+                    Period:</strong
+                  >
+                  Last 90 days
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-comment-dots"></i> Tweets
+                    Analyzed:</strong
+                  >
+                  2,876
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-fire"></i> Average Engagement:</strong
+                  >
+                  4.1%
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-robot"></i> Bot Activity Score:</strong
+                  >
+                  Low (1.5%)
+                </p>
+                <p class="key-data">
+                  <strong><i class="fas fa-arrow-up"></i> Recent Trend:</strong>
+                  +0.05 (Past week)
+                </p>
+              </div>
+            </div>
+
+            <h3>
+              <i class="fas fa-chart-area"></i> Sentiment Trend Over Time (Last
+              3 Months)
+            </h3>
+            <div class="graph-placeholder">
+              <p>Line Graph: Daily Average Sentiment Score (-1 to +1)</p>
+              <p style="margin-top: 10px; font-size: 0.9em">
+                <i
+                  >Visualizes positive growth, with a slight dip during an
+                  industry-wide debate in early June.</i
+                >
+              </p>
+              <p style="font-size: 0.8em; opacity: 0.8">
+                (e.g., X-axis: Dates, Y-axis: Sentiment Score. Peak: +0.92, Low:
+                +0.65)
+              </p>
+            </div>
+
+            <h3>
+              <i class="fas fa-tags"></i> Top Associated Topics & Sentiment
+              Drivers
+            </h3>
+            <ul class="key-data">
+              <li class="list-item">
+                <strong>#SustainableAI:</strong>
+                <span style="color: var(--secondary-green)"
+                  >Strongly Positive</span
+                >
+                - Key driver of positive sentiment.
+              </li>
+              <li class="list-item">
+                <strong>#FutureofWork:</strong>
+                <span style="color: var(--warning-orange)">Mixed/Neutral</span>
+                - Reflects ongoing discussions and uncertainties.
+              </li>
+              <li class="list-item">
+                <strong>#DataPrivacy:</strong>
+                <span style="color: var(--danger-red)">Slightly Negative</span>
+                - Public concerns linked to recent tech news.
+              </li>
+              <li class="list-item">
+                <strong>#EmergingTech:</strong>
+                <span style="color: var(--secondary-green)">Very Positive</span>
+                - Consistent excitement for new innovations.
+              </li>
+            </ul>
+
+            <h3><i class="fab fa-twitter"></i> Recent Impactful Tweets</h3>
+            <div class="result-box" style="margin-top: 15px">
+              <p>
+                <strong><i class="fas fa-quote-left"></i> Tweet:</strong>
+                "Thrilled to announce our new partnership for global
+                #SustainableAI initiatives! Together, we can build a better
+                future. 🌍" (3 days ago)
+              </p>
+              <p class="key-data">
+                Sentiment:
+                <span style="color: var(--secondary-green)"
+                  >+0.98 (Extremely Positive)</span
+                >
+                | RTs: 25K | Likes: 120K
+              </p>
+            </div>
+            <div class="result-box" style="margin-top: 15px">
+              <p>
+                <strong><i class="fas fa-quote-left"></i> Tweet:</strong>
+                "Discussing the challenges of #DataPrivacy in the age of
+                generative AI. Complex issues demand careful consideration." (5
+                days ago)
+              </p>
+              <p class="key-data">
+                Sentiment:
+                <span style="color: var(--warning-orange)"
+                  >+0.1 (Neutral/Slightly Cautious)</span
+                >
+                | RTs: 8K | Likes: 35K
+              </p>
+            </div>
+            <p class="footer-note">
+              <i
+                >Insight: Analyze specific content for sentiment impact. Tailor
+                future communications based on what resonates positively and
+                address areas of concern proactively.</i
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="searchHashtag" class="page-content">
+        <a class="back-link" data-page="homePage"
+          ><i class="fas fa-arrow-left"></i> Back to Home</a
+        >
+        <div class="section">
+          <h2><i class="fas fa-hashtag"></i> Hashtag Trend Analysis</h2>
+          <div class="input-group">
+            <label for="hashtagInput"
+              >Enter Hashtag (e.g., #AIRevolution):</label
+            >
+            <input type="text" id="hashtagInput" placeholder="#FutureofWork" />
+            <button onclick="simulateLoading(this)">
+              <i class="fas fa-chart-bar"></i> <span>Analyze Hashtag</span>
+              <div class="loading-spinner"></div>
+            </button>
+          </div>
+
+          <div class="results-section">
+            <h3>
+              <i class="fas fa-chart-pie"></i> Overall Sentiment Distribution
+            </h3>
+            <div class="results-grid">
+              <div class="result-box">
+                <p class="key-data">
+                  <strong><i class="fas fa-tag"></i> Analyzed Hashtag:</strong>
+                  #FutureofWork
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-calendar-day"></i> Analysis
+                    Period:</strong
+                  >
+                  Last 30 days
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-retweet"></i> Total Mentions:</strong
+                  >
+                  789,123
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-users"></i> Unique Contributors:</strong
+                  >
+                  210,540
+                </p>
+              </div>
+              <div class="result-box">
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-balance-scale"></i> Average
+                    Sentiment:</strong
+                  >
+                  <span style="color: var(--warning-orange); font-weight: bold"
+                    >+0.25 (Slightly Positive)</span
+                  >
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-plus-circle"></i> Positive Tweets:</strong
+                  >
+                  45%
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-minus-circle"></i> Negative
+                    Tweets:</strong
+                  >
+                  25%
+                </p>
+                <p class="key-data">
+                  <strong><i class="fas fa-circle"></i> Neutral Tweets:</strong>
+                  30%
+                </p>
+                <p class="key-data">
+                  <strong><i class="fas fa-fire"></i> Peak Activity:</strong>
+                  July 1st (Conference related)
+                </p>
+              </div>
+            </div>
+
+            <h3>
+              <i class="fas fa-chart-bar"></i> Sentiment Category Breakdown
+            </h3>
+            <div class="graph-placeholder">
+              <p>Bar Chart: Percentage of Positive, Neutral, Negative Tweets</p>
+              <p style="margin-top: 10px; font-size: 0.9em">
+                <i
+                  >Visualizes the overall emotional landscape. Dominant
+                  discussions are slightly positive, but with significant
+                  concerns.</i
+                >
+              </p>
+              <p style="font-size: 0.8em; opacity: 0.8">
+                (e.g., Bars for 45% Positive, 30% Neutral, 25% Negative)
+              </p>
+            </div>
+
+            <h3>
+              <i class="fas fa-chart-line"></i> Hashtag Volume Trend (Last 30
+              Days)
+            </h3>
+            <div class="graph-placeholder">
+              <p>Line Graph: Daily Tweet Volume for #FutureofWork</p>
+              <p style="margin-top: 10px; font-size: 0.9em">
+                <i
+                  >Highlights periods of increased discussion, such as during
+                  major industry events or news cycles.</i
+                >
+              </p>
+              <p style="font-size: 0.8em; opacity: 0.8">
+                (e.g., X-axis: Dates, Y-axis: Tweet Count. Spike on July 1st)
+              </p>
+            </div>
+
+            <h3><i class="fas fa-link"></i> Related Hashtags & Sub-Topics</h3>
+            <ul class="key-data">
+              <li class="list-item">
+                <strong>#AIandJobs:</strong>
+                <span style="color: var(--warning-orange)"
+                  >(Mixed Sentiment)</span
+                >
+                - Often debated, job displacement concerns.
+              </li>
+              <li class="list-item">
+                <strong>#RemoteWork:</strong>
+                <span style="color: var(--secondary-green)">(Positive)</span> -
+                Focus on flexibility and work-life balance.
+              </li>
+              <li class="list-item">
+                <strong>#SkillsGap:</strong>
+                <span style="color: var(--danger-red)">(Negative)</span> -
+                Discussions around education and retraining needs.
+              </li>
+              <li class="list-item">
+                <strong>#GigEconomy:</strong>
+                <span style="color: var(--warning-orange)">(Mixed)</span> -
+                Opportunities vs. worker rights discussions.
+              </li>
+            </ul>
+
+            <h3>
+              <i class="fas fa-users"></i> Top Influencers & Engaging Tweets
+            </h3>
+            <div class="result-box" style="margin-top: 15px">
+              <p>
+                <strong
+                  ><i class="fas fa-user-circle"></i> @WorkforceInsight:</strong
+                >
+                Consistent thought leadership. (Sentiment: +0.7)
+              </p>
+              <p>
+                <strong
+                  ><i class="fas fa-user-circle"></i> @TechRecruiterPro:</strong
+                >
+                High engagement on hiring trends. (Sentiment: +0.6)
+              </p>
+            </div>
+            <div class="result-box" style="margin-top: 15px">
+              <p>
+                <strong><i class="fas fa-quote-left"></i> Top Tweet:</strong>
+                "The #FutureofWork is here, driven by collaboration & agile
+                teams, not just AI. #RemoteWork" (Positive)
+              </p>
+              <p class="key-data">
+                User: @WorkplaceInnovator | RTs: 5.2K | Likes: 28K
+              </p>
+            </div>
+            <p class="footer-note">
+              <i
+                >Insight: Identify key discussions, potential PR risks, and
+                influential voices. Adapt content strategies to align with
+                positive trends and address negative narratives.</i
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div id="trackProfile" class="page-content">
+        <a class="back-link" data-page="homePage"
+          ><i class="fas fa-arrow-left"></i> Back to Home</a
+        >
+        <div class="section">
+          <h2><i class="fas fa-sync-alt"></i> Continuous Profile Tracking</h2>
+          <div class="input-group">
+            <label for="trackUserInput">Enter Twitter Username to Track:</label>
+            <input
+              type="text"
+              id="trackUserInput"
+              placeholder="@yourbrand_official"
+            />
+            <button onclick="simulateLoading(this)">
+              <i class="fas fa-play-circle"></i> <span>Start Tracking</span>
+              <div class="loading-spinner"></div>
+            </button>
+            <button
+              style="background-color: var(--warning-orange); margin-left: 15px"
+              onclick="openModal()"
+            >
+              <i class="fas fa-file-alt"></i> View Full Report
+            </button>
+          </div>
+
+          <div class="results-section">
+            <h3>
+              <i class="fas fa-clipboard-list"></i> Tracking Status & Key
+              Metrics
+            </h3>
+            <div class="results-grid">
+              <div class="result-box">
+                <p class="key-data">
+                  <strong><i class="fas fa-check-circle"></i> Status:</strong>
+                  <span style="color: var(--secondary-green); font-weight: bold"
+                    >ACTIVE</span
+                  >
+                </p>
+                <p class="key-data">
+                  <strong><i class="fas fa-clock"></i> Last Update:</strong>
+                  July 7, 2025, 9:50 PM IST
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-calendar-check"></i> Tracking
+                    Since:</strong
+                  >
+                  May 15, 2025
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-calendar-alt"></i> Data Retention:</strong
+                  >
+                  1 year rolling
+                </p>
+              </div>
+              <div class="result-box">
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-database"></i> Tweets Collected:</strong
+                  >
+                  28,150
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-chart-line"></i> Avg. Daily
+                    Sentiment:</strong
+                  >
+                  <span style="color: var(--secondary-green)">+0.68</span>
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-arrow-up"></i> New Followers (Past
+                    Week):</strong
+                  >
+                  +850
+                </p>
+                <p class="key-data">
+                  <strong
+                    ><i class="fas fa-share-alt"></i> Avg.
+                    Retweets/Tweet:</strong
+                  >
+                  150
+                </p>
+              </div>
+            </div>
+
+            <h3>
+              <i class="fas fa-chart-area"></i> Long-Term Sentiment Trend (Last
+              2 Months)
+            </h3>
+            <div class="graph-placeholder">
+              <p>
+                Multi-Line Graph: Daily Sentiment (Positive, Neutral, Negative)
+              </p>
+              <p style="margin-top: 10px; font-size: 0.9em">
+                <i
+                  >Visualizes the profile's emotional footprint, identifying
+                  consistent trends and critical shifts.</i
+                >
+              </p>
+              <p style="font-size: 0.8em; opacity: 0.8">
+                (e.g., X-axis: Dates, Y-axis: Percentage. Shows a positive
+                trajectory with occasional dips.)
+              </p>
+            </div>
+
+            <h3>
+              <i class="fas fa-bell"></i> Sentiment Anomalies & Event
+              Correlation
+            </h3>
+            <ul class="key-data">
+              <li class="list-item">
+                <strong>July 3rd: Peak Positive (+0.95):</strong> Followed
+                successful product launch announcement. (Keywords: #Innovation,
+                #NewRelease)
+              </li>
+              <li class="list-item">
+                <strong>June 18th: Significant Dip (-0.25):</strong> Due to a
+                customer service incident. (Keywords: #Support, #IssueResolved)
+                - *Rapid response deployed, sentiment recovered within 24h.*
+              </li>
+              <li class="list-item">
+                <strong>June 5th: Moderate Rise (+0.15):</strong> After positive
+                media mention in a major tech publication. (Keywords: #Press,
+                #Recognition)
+              </li>
+            </ul>
+            <p class="footer-note">
+              <i
+                >Insight: Automatically correlates sentiment changes with
+                external events and internal actions. Crucial for proactive
+                reputation management and crisis mitigation.</i
+              >
+            </p>
+
+            <h3><i class="fas fa-chart-bar"></i> Content Type Effectiveness</h3>
+            <div class="result-box" style="margin-top: 15px">
+              <p>
+                <strong
+                  ><i class="fas fa-comment"></i> Text-Only Tweets:</strong
+                >
+                Average Sentiment: +0.55
+              </p>
+              <p>
+                <strong
+                  ><i class="fas fa-image"></i> Tweets with Images:</strong
+                >
+                Average Sentiment: +0.72 (Higher engagement)
+              </p>
+              <p>
+                <strong><i class="fas fa-video"></i> Tweets with Video:</strong>
+                Average Sentiment: +0.81 (Highest impact)
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="reportModal" class="modal">
+      <div class="modal-content">
+        <span class="close-button" onclick="closeModal()">&times;</span>
+        <h3>
+          <i class="fas fa-file-invoice"></i> Detailed Profile Performance
+          Report
+        </h3>
+        <p><strong>User:</strong> @yourbrand_official</p>
+        <p><strong>Report Period:</strong> May 15, 2025 - Present</p>
+        <p style="margin-top: 20px">
+          This comprehensive report, generated on demand, would include:
+        </p>
+        <ul style="list-style: none; padding-left: 0">
+          <li class="list-item" style="font-size: 1em">
+            <i
+              class="fas fa-check-circle"
+              style="color: var(--primary-blue)"
+            ></i>
+            Daily, Weekly, Monthly Sentiment Averages
+          </li>
+          <li class="list-item" style="font-size: 1em">
+            <i
+              class="fas fa-check-circle"
+              style="color: var(--primary-blue)"
+            ></i>
+            Top Positive/Negative Tweets & Authors
+          </li>
+          <li class="list-item" style="font-size: 1em">
+            <i
+              class="fas fa-check-circle"
+              style="color: var(--primary-blue)"
+            ></i>
+            Engagement Metrics (Likes, RTs, Replies) Trends
+          </li>
+          <li class="list-item" style="font-size: 1em">
+            <i
+              class="fas fa-check-circle"
+              style="color: var(--primary-blue)"
+            ></i>
+            Key Influencer Identification & Network Mapping
+          </li>
+          <li class="list-item" style="font-size: 1em">
+            <i
+              class="fas fa-check-circle"
+              style="color: var(--primary-blue)"
+            ></i>
+            Topic Modeling & Content Category Performance
+          </li>
+          <li class="list-item" style="font-size: 1em">
+            <i
+              class="fas fa-check-circle"
+              style="color: var(--primary-blue)"
+            ></i>
+            Geographic Distribution of Mentions
+          </li>
+          <li class="list-item" style="font-size: 1em">
+            <i
+              class="fas fa-check-circle"
+              style="color: var(--primary-blue)"
+            ></i>
+            Predictive Sentiment Forecasting (Next 7 days)
+          </li>
+        </ul>
+        <p class="footer-note" style="margin-top: 25px">
+          <i
+            >This deep-dive report is crucial for strategic planning, competitor
+            benchmarking, and detailed impact assessment of your digital
+            presence.</i
+          >
+        </p>
+      </div>
+    </div>
+
+    <script>
+      // JavaScript for page navigation
+      const navLinks = document.querySelectorAll(".nav-link");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mainNav = document.getElementById("main-nav");
+
+      document
+        .querySelectorAll(".navbar .nav-link, .back-link")
+        .forEach((button) => {
+          button.addEventListener("click", function (event) {
+            event.preventDefault();
+            const pageId = this.getAttribute("data-page");
+            showPage(pageId);
+
+            // Close mobile menu if open
+            if (mainNav.classList.contains("active")) {
+              mainNav.classList.remove("active");
+              mobileMenu.classList.remove("active");
+            }
+          });
+        });
+
+      // Toggle mobile menu
+      mobileMenu.addEventListener("click", function () {
+        mainNav.classList.toggle("active");
+        mobileMenu.classList.toggle("active");
+      });
+
+      function showPage(pageId) {
+        const pages = document.querySelectorAll(".page-content");
+        pages.forEach((page) => {
+          page.classList.remove("active");
+        });
+        document.getElementById(pageId).classList.add("active");
+
+        // Update active link in navbar
+        navLinks.forEach((link) => {
+          link.classList.remove("active-link");
+          if (link.getAttribute("data-page") === pageId) {
+            link.classList.add("active-link");
+          }
+        });
+
+        if (window.location.hash !== "#" + pageId) {
+          history.pushState(null, "", "#" + pageId);
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" }); // Scroll to top on page change
+      }
+
+      // Handle initial load based on URL hash
+      window.addEventListener("DOMContentLoaded", () => {
+        if (window.location.hash) {
+          const pageId = window.location.hash.substring(1);
+          if (document.getElementById(pageId)) {
+            document.getElementById("homePage").classList.remove("active"); // Hide home if specific page is in hash
+            showPage(pageId);
+          } else {
+            showPage("homePage"); // Fallback to home if invalid hash
+          }
+        } else {
+          showPage("homePage"); // Default to home if no hash
+        }
+      });
+
+      // Simulate Loading for buttons
+      function simulateLoading(button) {
+        button.classList.add("loading");
+        button.disabled = true;
+
+        setTimeout(() => {
+          button.classList.remove("loading");
+          button.disabled = false;
+        }, 2000);
+      }
+
+      // Modal functions
+      const modal = document.getElementById("reportModal");
+
+      function openModal() {
+        modal.style.display = "flex";
+      }
+
+      function closeModal() {
+        modal.style.display = "none";
+      }
+
+      // Close modal if user clicks outside of it
+      window.onclick = function (event) {
+        if (event.target == modal) {
+          closeModal();
+        }
+      };
+    </script>
+  </body>
+</html>

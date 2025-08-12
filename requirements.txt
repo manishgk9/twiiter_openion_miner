@@ -1,0 +1,6 @@
+twikit
+django
+djangorestframework
+djangorestframework-simplejwt
+celery
+redis

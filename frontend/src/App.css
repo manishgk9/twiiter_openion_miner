@@ -1,0 +1,818 @@
+/* Universal Box Sizing for consistent layout */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Hacking UI Palette - DARK BACKGROUND VERSION */
+  --bg-dark: #1a1a2e; /* Very dark, subtle blue-grey for main background */
+  --bg-element: rgba(
+    255,
+    255,
+    255,
+    0.08
+  ); /* Slightly transparent light for elements over dark */
+  --text-primary: #e0e0e0; /* Light grey for primary text */
+  --text-secondary: #a0a0a0; /* Mid-grey for secondary text */
+  --border-color: #555555; /* Darker grey for borders */
+  --accent-color: #33cc33; /* Vibrant green for strong highlights/accents (classic hacker green) */
+  --error-alert: #ff6666; /* Soft red for alerts */
+
+  /* Glows and shadows adjusted for dark background */
+  --glow-intensity: 0 0 5px rgba(51, 204, 51, 0.4),
+    0 0 10px rgba(51, 204, 51, 0.2); /* Green glow */
+  --glow-accent: 0 0 8px var(--accent-color), 0 0 15px var(--accent-color); /* Stronger green glow */
+  --glow-error: 0 0 8px var(--error-alert), 0 0 15px var(--error-alert);
+  --shadow-glitch: 2px 2px 0 var(--error-alert), -2px -2px 0 var(--accent-color);
+}
+
+body {
+  font-family: "VT323", monospace;
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-dark); /* Dark background */
+  color: var(--text-primary); /* Light text on dark background */
+  display: flex;
+  flex-direction: column;
+  /* REMOVED: align-items: center; */ /* This was centering the entire body's content, preventing full width */
+  min-height: 100vh;
+  width: 100%; /* Ensure body takes full width */
+  line-height: 1.5;
+  overflow-x: hidden; /* Prevent horizontal scroll */
+  text-shadow: 0 0 3px rgba(51, 204, 51, 0.2); /* Subtle green text shadow for console feel */
+}
+
+/* Scanline effect */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    /* Darker scanlines on dark */ rgba(0, 0, 0, 0.1) 3px
+  );
+  pointer-events: none;
+  z-index: 1000;
+  animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: 0 100%;
+  }
+}
+
+/* Glitch effect for overall content */
+.glitch-effect {
+  width: 100%; /* Ensure this main wrapper takes full width */
+  min-height: 100vh; /* Ensure it covers the viewport height */
+  display: flex; /* Use flexbox to stack children (Navbar, main content) */
+  flex-direction: column; /* Stack them vertically */
+  /* REMOVED: animation: text-flicker 0.01s infinite alternate; */
+}
+
+/* REMOVED:
+@keyframes text-flicker {
+  0% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  50% {
+    opacity: 0.99;
+    transform: translateX(0.5px);
+  }
+  51% {
+    opacity: 1;
+    transform: translateX(-0.5px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+*/
+
+/* --- Navbar Styles --- */
+.navbar {
+  width: 100%; /* This is already correct for full width */
+  background-color: var(--bg-dark); /* Dark navbar */
+  border-bottom: 2px solid var(--border-color);
+  box-shadow: 0 0 12px rgba(51, 204, 51, 0.4); /* Greenish shadow */
+  padding: 12px 0;
+  margin-bottom: 25px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+  animation: data-flow 5s linear infinite alternate;
+}
+
+@keyframes data-flow {
+  0% {
+    border-color: var(--border-color);
+  }
+  50% {
+    border-color: var(--accent-color);
+    box-shadow: var(--glow-accent);
+  }
+  100% {
+    border-color: var(--border-color);
+  }
+}
+
+.navbar-content {
+  max-width: 1100px; /* This limits the content inside the navbar, not the navbar itself */
+  margin: 0 auto; /* This centers the content inside the navbar */
+  padding: 0 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-primary);
+  font-size: 1.8em;
+  font-weight: bold;
+  text-decoration: none;
+  text-shadow: var(--glow-intensity);
+  transition: color 0.3s ease;
+}
+
+.navbar-brand:hover {
+  color: var(--accent-color); /* Green on hover */
+}
+
+.navbar-brand i {
+  color: var(--accent-color); /* Green icon */
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 25px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item .nav-link {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: bold;
+  font-size: 1.1em;
+  padding: 8px 0;
+  position: relative;
+  transition: color 0.3s ease;
+  text-shadow: var(--glow-intensity);
+}
+
+.nav-item .nav-link:hover {
+  color: var(--accent-color); /* Green on hover */
+  text-shadow: var(--glow-accent);
+}
+
+.nav-item .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 3px;
+  background-color: var(--accent-color);
+  transition: width 0.3s ease;
+  box-shadow: 0 0 8px var(--accent-color);
+}
+
+.nav-item .nav-link:hover::after,
+.nav-item .nav-link.active-link::after {
+  width: 100%;
+}
+
+.nav-item .nav-link.active-link {
+  color: var(--accent-color); /* Active link is green */
+  text-shadow: var(--glow-accent);
+}
+
+/* --- End Navbar Styles --- */
+
+.container {
+  width: 95%; /* Keep this for content width */
+  max-width: 1000px; /* And this for content max-width */
+  background-color: var(--bg-element); /* Light transparent for elements */
+  border: 2px solid var(--border-color);
+  box-shadow: var(--glow-intensity);
+  border-radius: 5px;
+  margin: 0 auto 30px auto; /* Center the container */
+  padding: 30px;
+  box-sizing: border-box;
+  transition: all 0.3s ease-in-out;
+  position: relative;
+  z-index: 1;
+  flex-grow: 1; /* Allows it to take up remaining vertical space */
+}
+
+.container::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border: 3px solid var(--accent-color);
+  border-radius: 5px;
+  opacity: 0;
+  animation: border-flicker 4s linear infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes border-flicker {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.25;
+  }
+  20% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.5;
+  }
+  40% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.75;
+  }
+  60% {
+    opacity: 0;
+  }
+  70% {
+    opacity: 0.4;
+  }
+  80% {
+    opacity: 0;
+  }
+  90% {
+    opacity: 0.6;
+  }
+}
+
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  padding-bottom: 20px;
+  border-bottom: 1px dashed var(--border-color);
+}
+
+header h1 {
+  color: var(--text-primary);
+  font-size: 3em;
+  margin-bottom: 10px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  text-shadow: var(--glow-accent);
+  animation: text-glitch 2s linear infinite alternate;
+}
+
+@keyframes text-glitch {
+  0% {
+    transform: translateX(0);
+    text-shadow: var(--glow-accent);
+  }
+  20% {
+    transform: translateX(-2px);
+    text-shadow: var(--glow-accent), var(--shadow-glitch);
+  }
+  40% {
+    transform: translateX(2px);
+    text-shadow: var(--glow-accent);
+  }
+  60% {
+    transform: translateX(-1px);
+    text-shadow: var(--glow-accent), var(--shadow-glitch);
+  }
+  80% {
+    transform: translateX(1px);
+    text-shadow: var(--glow-accent);
+  }
+  100% {
+    transform: translateX(0);
+    text-shadow: var(--glow-accent);
+  }
+}
+
+header p {
+  color: var(--text-secondary);
+  font-size: 1.2em;
+  max-width: 700px;
+  margin: 0 auto;
+  text-shadow: 0 0 3px rgba(51, 204, 51, 0.1);
+}
+
+.nav-buttons {
+  display: none;
+}
+
+.section {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.03
+  ); /* Very light transparent for sections */
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 30px;
+  margin-bottom: 35px;
+  box-shadow: var(--glow-intensity);
+  position: relative;
+  overflow: hidden;
+}
+
+.section::before {
+  content: "/// DATA MODULE INITIATED ///";
+  position: absolute;
+  top: 8px;
+  left: 12px;
+  font-size: 0.9em;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+.section h2 {
+  color: var(--text-primary);
+  font-size: 2.2em;
+  margin-top: 0;
+  margin-bottom: 25px;
+  text-align: center;
+  padding-bottom: 12px;
+  font-weight: bold;
+  position: relative;
+  text-shadow: var(--glow-accent);
+}
+
+.section h2::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 70px;
+  height: 3px;
+  background-color: var(--accent-color);
+  box-shadow: 0 0 8px var(--accent-color);
+}
+
+.section h2 i {
+  margin-right: 12px;
+  color: var(--accent-color);
+}
+
+.input-group {
+  margin-bottom: 35px;
+  text-align: center;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 18px;
+  font-size: 1.2em;
+  color: var(--text-primary);
+  font-weight: bold;
+  text-shadow: var(--glow-intensity);
+}
+
+.input-group input[type="text"] {
+  width: calc(100% - 50px);
+  padding: 15px 20px;
+  border: 1px solid var(--border-color);
+  background-color: rgba(0, 0, 0, 0.4); /* Dark input background */
+  color: var(--accent-color); /* Green text in input */
+  border-radius: 3px;
+  font-size: 1.1em;
+  max-width: 450px;
+  box-shadow: inset 0 0 6px var(--border-color);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  text-shadow: 0 0 2px var(--accent-color); /* Subtle green text shadow */
+}
+
+.input-group input[type="text"]:focus {
+  border-color: var(--accent-color);
+  box-shadow: inset 0 0 10px var(--accent-color), var(--glow-accent);
+  outline: none;
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+.input-group button {
+  background-color: var(--accent-color); /* Green button background */
+  color: var(--bg-dark); /* Dark text on green button */
+  padding: 12px 30px;
+  border: 2px solid var(--accent-color);
+  border-radius: 3px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+  margin-top: 25px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: var(--glow-accent);
+  text-shadow: none; /* No shadow on button text */
+}
+
+.input-group button i {
+  color: var(--bg-dark); /* Icon color on green button */
+}
+
+.input-group button:hover {
+  background-color: var(--text-primary); /* Light grey on hover */
+  color: var(--accent-color); /* Green text on hover */
+  border-color: var(--text-primary);
+  box-shadow: 0 0 8px var(--text-primary);
+  transform: scale(1.02);
+}
+
+.results-section h3 {
+  color: var(--text-primary);
+  font-size: 1.6em;
+  margin-top: 35px;
+  margin-bottom: 25px;
+  border-bottom: 1px dashed var(--border-color);
+  padding-bottom: 12px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-shadow: var(--glow-intensity);
+}
+
+.results-section h3 i {
+  color: var(--accent-color);
+}
+
+.results-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+.result-box {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.05
+  ); /* Light transparent background for result boxes */
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  padding: 25px;
+  box-shadow: var(--glow-intensity);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.result-box::before {
+  content: "/// DATA PACKET ///";
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  font-size: 0.8em;
+  color: var(--text-secondary);
+  opacity: 0.4;
+}
+
+.result-box:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--glow-accent);
+}
+
+.graph-placeholder {
+  background-color: rgba(0, 0, 0, 0.4); /* Darker transparent for graphs */
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin-bottom: 35px;
+  font-size: 1em;
+  text-align: center;
+  line-height: 1.6;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 8px var(--border-color);
+  /* ASCII grid effect - light on dark */
+  background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.15) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.15) 1px, transparent 1px);
+  background-size: 25px 25px;
+}
+
+.graph-placeholder p {
+  position: relative;
+  z-index: 2;
+  padding: 0 20px;
+  color: var(--text-primary);
+  text-shadow: var(--glow-intensity);
+}
+
+.key-data {
+  font-size: 1.1em;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.key-data strong {
+  color: var(--text-primary);
+  font-weight: bold;
+}
+
+.list-item {
+  margin-bottom: 10px;
+  padding-left: 30px;
+  position: relative;
+  font-size: 1.1em;
+}
+
+.list-item::before {
+  content: "\f058"; /* Font Awesome check-circle */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: var(--accent-color); /* Green checkmark */
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-size: 1em;
+  text-shadow: var(--glow-intensity);
+}
+
+.footer-note {
+  text-align: center;
+  margin-top: 45px;
+  padding-top: 25px;
+  border-top: 1px dashed var(--border-color);
+  color: var(--text-secondary);
+  font-size: 1em;
+  font-style: italic;
+  text-shadow: 0 0 2px rgba(51, 204, 51, 0.1);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 25px;
+  color: var(--accent-color); /* Green accent */
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease, transform 0.2s ease;
+  font-size: 1.1em;
+  text-shadow: 0 0 8px var(--accent-color);
+}
+
+.back-link:hover {
+  color: var(--text-primary); /* Light grey on hover */
+  transform: translateX(-8px);
+  text-shadow: var(--glow-intensity);
+}
+
+.back-link i {
+  font-size: 1.2em;
+}
+
+/* Active page content display logic */
+.page-content {
+  display: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+  animation: fade-in-flicker 0.8s forwards;
+}
+
+.page-content.active {
+  display: block;
+  opacity: 1;
+}
+
+@keyframes fade-in-flicker {
+  0% {
+    opacity: 0;
+    filter: blur(5px);
+  }
+  20% {
+    opacity: 0.6;
+    filter: blur(2px);
+  }
+  40% {
+    opacity: 0.9;
+    filter: blur(0.5px);
+  }
+  60% {
+    opacity: 0.95;
+    filter: blur(0);
+  }
+  80% {
+    opacity: 0.98;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes glow-pulse {
+  0% {
+    box-shadow: 0 0 5px var(--accent-color);
+  }
+  50% {
+    box-shadow: 0 0 20px var(--accent-color), 0 0 30px var(--accent-color);
+  }
+  100% {
+    box-shadow: 0 0 5px var(--accent-color);
+  }
+}
+
+@keyframes border-flicker-alert {
+  0%,
+  100% {
+    border-color: var(--error-alert);
+    box-shadow: 0 0 12px var(--error-alert);
+  }
+  25% {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 12px var(--accent-color);
+  }
+  50% {
+    border-color: var(--error-alert);
+    box-shadow: var(--glow-error);
+  }
+  75% {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 12px var(--accent-color);
+  }
+}
+
+.close-button {
+  color: var(--error-alert);
+  font-size: 2.2em;
+  font-weight: bold;
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+  text-shadow: 0 0 8px var(--error-alert);
+}
+.close-button:hover,
+.close-button:focus {
+  color: var(--accent-color);
+  text-shadow: var(--glow-accent);
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .navbar-content {
+    flex-wrap: wrap;
+    justify-content: center; /* Center items when wrapped */
+    text-align: center;
+  }
+  .navbar-brand {
+    margin-bottom: 10px;
+    width: 100%;
+    justify-content: center;
+    font-size: 1.5em;
+  }
+  .navbar-nav {
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    align-items: center;
+    /* Mobile menu is controlled by JS adding/removing 'active' class */
+    display: none; /* Hide by default on mobile */
+    position: absolute; /* Position relative to .navbar */
+    top: 100%; /* Place it directly below the navbar */
+    left: 0;
+    background-color: var(--bg-dark); /* Ensure background for menu */
+    padding: 15px 0; /* Add padding to menu */
+    border-top: 1px solid var(--border-color);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5); /* Shadow for dropdown effect */
+  }
+  .navbar-nav.active {
+    display: flex; /* Show when active */
+  }
+  .nav-item {
+    width: 100%; /* Ensure each nav item takes full width of the mobile menu */
+  }
+  .nav-item .nav-link {
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border-color);
+    width: 100%;
+    text-align: center;
+    font-size: 1em;
+  }
+  .nav-item:last-child .nav-link {
+    border-bottom: none;
+  }
+  .menu-toggle {
+    display: flex;
+    position: absolute;
+    right: 20px;
+    top: 18px;
+  }
+  .menu-toggle.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+  }
+  .menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .menu-toggle.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+  }
+
+  .container {
+    padding: 25px;
+    margin: 20px auto;
+  }
+  header h1 {
+    font-size: 2.5em;
+  }
+  header p {
+    font-size: 1.1em;
+  }
+  .section h2 {
+    font-size: 1.8em;
+  }
+  .input-group input[type="text"] {
+    width: calc(100% - 40px);
+    padding: 12px 15px;
+  }
+  .input-group button {
+    padding: 10px 25px;
+    font-size: 1em;
+  }
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+  .results-section h3 {
+    font-size: 1.4em;
+  }
+  .key-data,
+  .list-item {
+    font-size: 1em;
+  }
+
+  .close-button {
+    font-size: 2em;
+    top: 12px;
+    right: 18px;
+  }
+}
